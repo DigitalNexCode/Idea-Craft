@@ -99,7 +99,7 @@ export async function loginAction(
   formData: FormData
 ): Promise<AuthState> {
   if (!auth) {
-    return { error: 'Firebase Admin not configured.' };
+    return { error: 'Firebase Admin not configured. Please check your server environment variables.' };
   }
   const validatedFields = AuthSchema.safeParse({
     email: formData.get('email'),
@@ -134,7 +134,7 @@ export async function signupAction(
   formData: FormData
 ): Promise<AuthState> {
   if (!auth) {
-    return { error: 'Firebase Admin not configured.' };
+    return { error: 'Firebase Admin not configured. Please check your server environment variables.' };
   }
   const validatedFields = AuthSchema.safeParse({
     email: formData.get('email'),

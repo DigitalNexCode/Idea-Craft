@@ -19,13 +19,15 @@ if (hasFirebaseAdminConfig) {
                     privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
                 }),
             });
+            auth = admin.auth();
         } catch (error) {
             console.error('Firebase admin initialization error', error);
         }
+    } else {
+        auth = admin.auth();
     }
-    auth = admin.auth();
 } else {
-    console.warn("Firebase Admin SDK not initialized. Missing environment variables.");
+    console.warn("Firebase Admin SDK not initialized. Missing environment variables: FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY");
 }
 
 export { auth };
