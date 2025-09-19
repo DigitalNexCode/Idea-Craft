@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -81,5 +82,26 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .prompt-output h4 {
+    @apply text-base font-semibold mb-2;
+  }
+  .prompt-output h5 {
+    @apply text-base font-semibold mt-4 mb-1;
+  }
+  .prompt-output p {
+    @apply text-sm text-muted-foreground;
+  }
+  .prompt-output ul {
+    @apply list-disc list-inside text-sm text-muted-foreground;
+  }
+  .prompt-output li {
+    @apply mb-1;
+  }
+  .prompt-output strong {
+    @apply font-semibold text-foreground;
   }
 }

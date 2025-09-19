@@ -127,8 +127,6 @@ export default function IdeaCraftClient() {
 
   const handleRegenerate = () => {
     setGeneratedPrompt(null);
-    setIdea('');
-    setProjectType(null);
     generateState.error = undefined;
     generateState.prompt = undefined;
   };
@@ -141,12 +139,6 @@ export default function IdeaCraftClient() {
       description: 'The generated prompt has been copied.',
     });
   };
-
-  const formattedPrompt = useMemo(() => {
-    if (!generatedPrompt) return [];
-    return generatedPrompt.split('\n').filter(line => line.trim() !== '');
-  }, [generatedPrompt]);
-
 
   if (pending && !generatedPrompt) {
     return (
@@ -170,14 +162,8 @@ export default function IdeaCraftClient() {
             <CardTitle>Your Generated Prompt</CardTitle>
             <CardDescription>Here is the detailed prompt for your project idea.</CardDescription>
           </CardHeader>
-          <CardContent className="prose prose-sm dark:prose-invert max-w-none space-y-4 text-foreground">
-             {formattedPrompt.map((line, index) => {
-                const isTitle = line.endsWith(':');
-                if (isTitle) {
-                    return <h3 key={index} className="font-semibold text-foreground !mt-6 !mb-2">{line}</h3>
-                }
-                return <p key={index} className="text-muted-foreground !my-1">{line}</p>
-             })}
+          <CardContent className="prose prose-sm dark:prose-invert max-w-none">
+            <div className="prompt-output" dangerouslySetInnerHTML={{ __html: generatedPrompt }} />
           </CardContent>
           <CardFooter className="flex-wrap gap-2">
             <Button onClick={handleCopy} variant="outline"><Copy className="mr-2 h-4 w-4" />Copy</Button>

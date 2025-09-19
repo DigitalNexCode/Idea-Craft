@@ -7,7 +7,6 @@ import { Input } from '@/components/ui/input';
 import { Rocket, Bot, Zap, TestTube, Twitter, Github, Dribbble } from 'lucide-react';
 import Image from 'next/image';
 import ScrollButton from './scroll-button';
-import Link from 'next/link';
 
 const features = [
   {
@@ -63,14 +62,6 @@ export default function Home() {
               <Logo />
               <span className="font-bold sm:inline-block">IdeaCraft AI</span>
             </a>
-          </div>
-          <div className="flex items-center gap-2">
-            <Button variant="ghost" asChild>
-                <Link href="/login">Login</Link>
-            </Button>
-            <Button asChild>
-                <Link href="/signup">Sign Up</Link>
-            </Button>
           </div>
         </div>
       </header>
@@ -183,7 +174,7 @@ export default function Home() {
             </div>
           </div>
           <div className="mt-8 pt-8 border-t text-center text-muted-foreground text-sm">
-            © {new Date().getFullYear()} IdeaCraft AI. All rights reserved.
+            © {new Date().getFullYear()} IdeaCraft AI. All rights reserved. Developed by <a href="https://digitalnexcode.co.za" target="_blank" rel="noopener noreferrer" className="underline">DigitalNexCode</a>.
           </div>
         </div>
       </footer>

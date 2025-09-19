@@ -30,13 +30,27 @@ const prompt = ai.definePrompt({
   name: 'generateDetailedPromptPrompt',
   input: {schema: GenerateDetailedPromptInputSchema},
   output: {schema: GenerateDetailedPromptOutputSchema},
-  prompt: `You are an expert prompt engineer specializing in generating detailed prompts for mobile app and website development.
+  prompt: `You are a prompt engineering expert. Generate a project brief in HTML format. The structure and style should closely match the provided screenshot.
 
-  Based on the user's idea and project type, generate a comprehensive and clear prompt that can be used as a starting point for the project.
-  The prompt should include specific details about the project, such as target audience, key features, and desired outcomes.
+  **Formatting Rules (Strict):**
+  1.  **Project Type:** Start with a heading for the project type. Use an \`<h4>\` tag. The text inside should be "Project Type: [User's Project Type]".
+  2.  **Sections:** The brief must contain the following sections in this order:
+      - Concept
+      - Target Audience
+      - Key Features
+      - Desired Outcomes
+  3.  **Section Headings:** Each section title (e.g., "Concept", "Target Audience") must be an \`<h5>\` heading. The heading should include the colon, like \`<h5>Concept:</h5>\`.
+  4.  **Section Content:** The text directly following a section heading must be in a \`<p>\` tag.
+  5.  **Key Features List:** For the "Key Features" section, the content must be an unordered list (\`<ul>\`).
+  6.  **List Items:** Each item in the "Key Features" list must be an \`<li>\` element.
+  7.  **Bold Feature Titles:** Within each list item, the title of the feature must be wrapped in a \`<strong>\` tag, followed by a colon. For example: \`<li><strong>Full Setswana Localization:</strong> Menus, labels, notifications...</li>\`.
+  8.  **No Extra Styling:** Do not add any CSS, classes, or inline styles. The output must be pure HTML tags.
 
-  Project Type: {{{projectType}}}
-  Idea: {{{idea}}}
+  **Here is the user's request:**
+  - Project Type: {{{projectType}}}
+  - Idea: {{{idea}}}
+
+  Generate the HTML output now.
   `,
 });
 
