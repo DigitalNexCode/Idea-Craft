@@ -1,10 +1,9 @@
-import { Lightbulb } from 'lucide-react';
-import type { SVGProps } from 'react';
+import { Rocket } from 'lucide-react';
 
-export default function Logo(props: SVGProps<SVGSVGElement>) {
+export default function Logo() {
   return (
-    <div className="p-3 bg-primary/10 rounded-full border-4 border-primary/20">
-        <Lightbulb className="h-8 w-8 md:h-10 md:w-10 text-primary" {...props} />
+    <div className="flex items-center justify-center h-8 w-8 bg-primary/20 rounded-lg">
+      <Rocket className="h-5 w-5 text-primary" />
     </div>
   );
 }

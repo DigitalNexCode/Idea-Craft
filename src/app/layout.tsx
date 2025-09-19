@@ -1,7 +1,9 @@
 import type {Metadata} from 'next';
-import { GeistSans } from 'geist/font/sans';
+import { Inter } from 'next/font/google';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
+
+const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: 'IdeaCraft AI',
@@ -14,8 +16,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={GeistSans.className}>
-      <body className="antialiased">
+    <html lang="en" suppressHydrationWarning className={inter.className}>
+      <body className="antialiased dark">
         {children}
         <Toaster />
       </body>
