@@ -56,11 +56,11 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container flex h-14 items-center">
+        <div className="container flex h-14 items-center px-4 sm:px-6">
           <div className="mr-4 flex items-center">
             <a className="mr-6 flex items-center space-x-2" href="/">
               <Logo />
-              <span className="font-bold">IdeaCraft AI</span>
+              <span className="font-bold sm:inline-block">IdeaCraft AI</span>
             </a>
           </div>
         </div>
@@ -82,7 +82,7 @@ export default function Home() {
           <div className="absolute inset-0 -z-10 h-full w-full bg-transparent bg-[radial-gradient(#29ABE244_1px,transparent_1px)] [background-size:32px_32px]"></div>
         </section>
 
-        <section id="features" className="container py-16 md:py-24 lg:py-32">
+        <section id="features" className="container py-16 md:py-24 lg:py-32 px-4 md:px-6">
           <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
             {features.map((feature) => (
               <div key={feature.title} className="flex flex-col items-center text-center">
@@ -96,14 +96,14 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="ideacraft" className="container py-16 md:py-24 lg:py-32">
+        <section id="ideacraft" className="container py-16 md:py-24 lg:py-32 px-4 md:px-6">
           <div className="w-full max-w-3xl mx-auto">
             <IdeaCraftClient />
           </div>
         </section>
 
         <section id="testimonials" className="bg-background py-16 md:py-24 lg:py-32">
-          <div className="container">
+          <div className="container px-4 md:px-6">
             <div className="text-center">
               <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Loved by Innovators</h2>
               <p className="mt-4 text-muted-foreground md:text-xl">
@@ -137,7 +137,7 @@ export default function Home() {
       </main>
 
       <footer className="border-t">
-        <div className="container py-12">
+        <div className="container py-12 px-4 md:px-6">
           <div className="grid gap-8 md:grid-cols-3">
             <div>
               <div className="flex items-center space-x-2 mb-2">
@@ -146,7 +146,7 @@ export default function Home() {
               </div>
               <p className="text-muted-foreground">AI-powered prompt generation for your next big idea.</p>
             </div>
-            <div className="md:col-span-2 grid grid-cols-2 sm:grid-cols-3 gap-8">
+            <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-8">
               <div>
                 <h3 className="font-semibold mb-2">Links</h3>
                 <ul className="space-y-2">
@@ -181,5 +181,3 @@ export default function Home() {
     </div>
   );
 }
-
-    

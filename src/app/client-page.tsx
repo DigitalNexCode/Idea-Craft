@@ -186,7 +186,7 @@ export default function IdeaCraftClient() {
           </CardFooter>
         </Card>
         <Dialog open={isRefining} onOpenChange={setIsRefining}>
-            <DialogContent>
+            <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
                     <DialogTitle>Refine Your Prompt</DialogTitle>
                     <DialogDescription>
@@ -218,7 +218,7 @@ export default function IdeaCraftClient() {
     <Card>
       <form action={generateFormAction}>
         <CardHeader>
-          <CardTitle>1. Select Project Type</CardTitle>
+          <CardTitle className="text-xl sm:text-2xl">1. Select Project Type</CardTitle>
           <CardDescription>What are you looking to build?</CardDescription>
         </CardHeader>
         <CardContent>
@@ -242,7 +242,7 @@ export default function IdeaCraftClient() {
 
           {projectType && (
             <div className="mt-6 space-y-2 animate-in fade-in duration-500">
-              <Label htmlFor="idea" className="text-xl font-bold">2. Describe Your Idea</Label>
+              <Label htmlFor="idea" className="text-lg sm:text-xl font-bold">2. Describe Your Idea</Label>
               <Textarea
                 id="idea"
                 name="idea"
