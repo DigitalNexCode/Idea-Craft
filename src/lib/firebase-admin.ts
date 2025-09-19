@@ -1,23 +1,31 @@
 
 import * as admin from 'firebase-admin';
+import type { Auth } from 'firebase-admin/auth';
+
+let auth: Auth | undefined;
 
 const hasFirebaseAdminConfig =
   process.env.FIREBASE_PROJECT_ID &&
   process.env.FIREBASE_CLIENT_EMAIL &&
   process.env.FIREBASE_PRIVATE_KEY;
 
-if (hasFirebaseAdminConfig && !admin.apps.length) {
-  try {
-    admin.initializeApp({
-      credential: admin.credential.cert({
-        projectId: process.env.FIREBASE_PROJECT_ID,
-        clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-        privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
-      }),
-    });
-  } catch (error) {
-    console.error('Firebase admin initialization error', error);
-  }
+if (hasFirebaseAdminConfig) {
+    if (admin.apps.length === 0) {
+        try {
+            admin.initializeApp({
+                credential: admin.credential.cert({
+                    projectId: process.env.FIREBASE_PROJECT_ID,
+                    clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+                    privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
+                }),
+            });
+        } catch (error) {
+            console.error('Firebase admin initialization error', error);
+        }
+    }
+    auth = admin.auth();
+} else {
+    console.warn("Firebase Admin SDK not initialized. Missing environment variables.");
 }
 
-export const auth = hasFirebaseAdminConfig ? admin.auth() : undefined;
+export { auth };
