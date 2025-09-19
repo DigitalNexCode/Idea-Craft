@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Rocket, Bot, Zap, TestTube, Twitter, Github, Dribbble } from 'lucide-react';
 import Image from 'next/image';
 import ScrollButton from './scroll-button';
+import Link from 'next/link';
 
 const features = [
   {
@@ -57,11 +58,19 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 items-center px-4 sm:px-6">
-          <div className="mr-4 flex items-center">
+          <div className="mr-auto flex items-center">
             <a className="mr-6 flex items-center space-x-2" href="/">
               <Logo />
               <span className="font-bold sm:inline-block">IdeaCraft AI</span>
             </a>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" asChild>
+                <Link href="/login">Login</Link>
+            </Button>
+            <Button asChild>
+                <Link href="/signup">Sign Up</Link>
+            </Button>
           </div>
         </div>
       </header>
